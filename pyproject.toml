@@ -1,0 +1,14 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pioneer-app-sdk"
+version = "0.1.0"
+description = "Python server SDK for Pioneer Apps"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28,<1", "websockets>=15,<17"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pioneer_app_sdk"]
