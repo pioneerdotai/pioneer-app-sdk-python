@@ -8,6 +8,7 @@ from pathlib import Path
 from ._config import Config, load_config
 from ._errors import PioneerError
 from ._pty import PtyService
+from ._resources import AppResources, read_app_resources
 from ._render import Render
 from ._transport import Transport
 
@@ -57,6 +58,14 @@ class AppServerContext:
     @property
     def host(self) -> Host:
         return self._host
+
+    async def resources(self) -> AppResources:
+        if self._closing is not None:
+            raise PioneerError("sdk.closed")
+        resources = await read_app_resources()
+        if self._closing is not None:
+            raise PioneerError("sdk.closed")
+        return resources
 
     def authenticate_service_request(self, headers: RawHeaders) -> None:
         self._check_service(_security_headers(headers))
