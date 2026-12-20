@@ -84,3 +84,12 @@ For the first release, configure a [pending Trusted Publisher](https://docs.pypi
 | GitHub environment | `pypi` |
 
 Set the version in `pyproject.toml`, refresh `uv.lock` with `uv lock`, and push a matching `vX.Y.Z` tag from the release commit on `main`. GitHub obtains temporary publishing credentials through OIDC.
+
+## Managed database connections
+
+Request `postgres` or `kividb` in the installed App's manifest, then use
+`await app.resources()` from the server context. Workers can call
+`await read_app_resources()` directly. Use `resources.postgres.url` and
+`resources.postgres.pool_size` with a PostgreSQL driver. Prefix every Redis key and
+channel with `resources.kividb.prefix + ":"`. Read fresh credentials at each launch.
+Never expose these URLs to views, logs or persistent App data.
